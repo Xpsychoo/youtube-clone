@@ -2,10 +2,10 @@
 const { fetchFromYoutube } = require('../../server/youtubeProxy');
 
 exports.handler = async (event) => {
-    const { status, body } = await fetchFromYoutube(event.queryStringParameters);
+    const { status, headers, body } = await fetchFromYoutube(event.queryStringParameters);
     return {
         statusCode: status,
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...headers },
         body: JSON.stringify(body),
     };
 };

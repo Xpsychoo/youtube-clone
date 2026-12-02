@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 
 // Icons
-import { FiMenu, FiMoon, FiSun, FiUser } from 'react-icons/fi';
+import { FiCommand, FiMenu, FiMoon, FiSun, FiUser } from 'react-icons/fi';
 import { IoSearch } from 'react-icons/io5';
 
 // Assets
@@ -13,7 +13,7 @@ import { ReactComponent as YoutubeIcon } from '../../Assets/Images/youtube-color
 import './Header.scss';
 
 import SearchBar from './SearchBar';
-import { setDrawerAction, setSelectedCategory, toggleSidebarAction } from '../../store/Reducers/HomeFiles/HomeFilesAction';
+import { openOverlay, setDrawer, setSelectedCategory, toggleSidebar } from '../../store/uiSlice';
 import { useSidebarMode, useTheme } from '../../Utils/hooks';
 
 export const Brand = () => {
@@ -33,7 +33,7 @@ const Header = () => {
   const [isMobileSearch, setIsMobileSearch] = useState(false);
 
   const handleMenuClick = () => {
-    dispatch(sidebarMode === 'overlay' ? setDrawerAction(true) : toggleSidebarAction());
+    dispatch(sidebarMode === 'overlay' ? setDrawer(true) : toggleSidebar());
   };
 
   return (
@@ -50,6 +50,14 @@ const Header = () => {
       <div className="app-header__end">
         <button className="icon-btn mobile-only" onClick={() => setIsMobileSearch(true)} aria-label="Search">
           <IoSearch />
+        </button>
+        <button
+          className="icon-btn desktop-only"
+          onClick={() => dispatch(openOverlay('palette'))}
+          aria-label="Open command palette"
+          title="Command palette (Ctrl+K)"
+        >
+          <FiCommand />
         </button>
         <button
           className="icon-btn"

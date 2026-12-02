@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useLocation } from 'react-router-dom';
 import { getDataFromApi } from './api';
 
@@ -100,16 +100,24 @@ export const useDocumentTitle = (title) => {
   }, [title]);
 };
 
-export const useTheme = () => {
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light');
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem('theme', theme);
-    } catch (e) {
-      // Storage can be unavailable (private mode); the theme still applies for this visit.
-    }
-  }, [theme]);
-  const toggleTheme = useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), []);
-  return [theme, toggleTheme];
+// The theme lives on <html data-theme> (set before first paint in index.html), so every
+// component that toggles or reads it stays in sync, e.g. the header button and the command palette.
+const themeListeners = new Set();
+const getTheme = () => document.documentElement.dataset.theme || 'light';
+const subscribeTheme = (listener) => {
+  themeListeners.add(listener);
+  return () => themeListeners.delete(listener);
 };
+
+export const toggleTheme = () => {
+  const theme = getTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem('theme', theme);
+  } catch (e) {
+    // Storage can be unavailable (private mode); the theme still applies for this visit.
+  }
+  themeListeners.forEach((listener) => listener());
+};
+
+export const useTheme = () => [useSyncExternalStore(subscribeTheme, getTheme), toggleTheme];

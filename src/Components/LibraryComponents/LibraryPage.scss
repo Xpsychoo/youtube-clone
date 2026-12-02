@@ -1,0 +1,150 @@
+.library-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 48px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-top: 24px;
+
+    @media (max-width: 1000px) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+
+        &__side {
+            grid-row: 1;
+            margin-top: 8px;
+        }
+    }
+
+    &__title {
+        margin-bottom: 16px;
+        font-size: 32px;
+        font-weight: 700;
+
+        @media (max-width: 700px) {
+            font-size: 24px;
+        }
+    }
+
+    &__group {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 32px;
+
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+    }
+
+    &__side {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding-top: 64px;
+
+        @media (max-width: 1000px) {
+            padding-top: 0;
+            margin-bottom: 24px;
+        }
+    }
+
+    &__search {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        margin-bottom: 16px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        color: var(--text-secondary);
+        font-size: 20px;
+
+        &:focus-within {
+            border-bottom-color: var(--text);
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: none;
+            color: var(--text);
+            font: inherit;
+            font-size: 14px;
+        }
+    }
+
+    &__action {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        height: 40px;
+        padding: 0 16px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 500;
+        transition: background-color 0.15s ease;
+
+        svg {
+            font-size: 20px;
+        }
+
+        &:hover:not(:disabled) {
+            background: var(--surface);
+        }
+
+        &:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+    }
+
+    &__note {
+        padding: 0 16px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--text-secondary);
+    }
+}
+
+// "Continue watching" row on the home page
+.shelf {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+
+    &__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+    }
+
+    &__row {
+        display: grid;
+        // Four cards per view (never narrower than 240px), even when there are fewer.
+        grid-auto-columns: max(240px, calc((100% - 48px) / 4));
+        grid-auto-flow: column;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        > * {
+            scroll-snap-align: start;
+        }
+    }
+}

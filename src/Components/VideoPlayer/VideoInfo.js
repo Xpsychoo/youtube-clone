@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 import { AiFillDislike, AiFillLike, AiOutlineDislike, AiOutlineLike } from 'react-icons/ai';
 import { RiShareForwardLine } from 'react-icons/ri';
 import { FiExternalLink } from 'react-icons/fi';
@@ -7,29 +8,20 @@ import { FiExternalLink } from 'react-icons/fi';
 import Avatar from '../CommonComponents/Avatar';
 import SubscribeButton from '../CommonComponents/SubscribeButton';
 import { ChannelName } from '../CommonComponents/Videocard';
-import { formatCount, formatDate, formatNumber, pickImage, timeAgo } from '../../Utils/AppConstants';
+import RichText from '../CommonComponents/RichText';
+import { ChapterList } from './Chapters';
+import { setReaction, toLibraryVideo } from '../../store/librarySlice';
+import { formatCount, formatDate, formatNumber, pickImage, timeAgo } from '../../Utils/format';
 
-const URL_PATTERN = /(https?:\/\/[^\s]+)/g;
-
-// Turns URLs in plain text into clickable links.
-export const Linkified = ({ text = '' }) =>
-  text.split(URL_PATTERN).map((part, i) =>
-    i % 2 === 1 ? (
-      <a key={i} href={part} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>
-        {part}
-      </a>
-    ) : (
-      part
-    )
+const VideoInfo = ({ video, chapters = [] }) => {
+  const dispatch = useDispatch();
+  const reaction = useSelector(({ library }) =>
+    library.liked[video.videoId] ? 'like' : library.disliked[video.videoId] ? 'dislike' : null
   );
-
-const VideoInfo = ({ video }) => {
-  const [reaction, setReaction] = useState(null); // 'like' | 'dislike' | null
   const [expanded, setExpanded] = useState(false);
   const [toast, setToast] = useState('');
 
   useEffect(() => {
-    setReaction(null);
     setExpanded(false);
   }, [video.videoId]);
 
@@ -47,7 +39,8 @@ const VideoInfo = ({ video }) => {
     || (author.stats?.subscribers != null ? `${formatCount(author.stats.subscribers)} subscribers` : '');
   const youtubeUrl = `https://www.youtube.com/watch?v=${video.videoId}`;
 
-  const toggleReaction = (type) => setReaction((current) => (current === type ? null : type));
+  const toggleReaction = (type) =>
+    dispatch(setReaction({ video: toLibraryVideo(video), reaction: reaction === type ? null : type }));
 
   const share = async () => {
     const url = window.location.href;
@@ -80,7 +73,7 @@ const VideoInfo = ({ video }) => {
             <ChannelName author={author} />
             {subscribers && <span className="watch-channel__subs">{subscribers}</span>}
           </div>
-          <SubscribeButton channelId={author.channelId} />
+          <SubscribeButton channel={author} />
         </div>
 
         <div className="watch-actions">
@@ -127,7 +120,7 @@ const VideoInfo = ({ video }) => {
         </div>
         {video.description && (
           <div className="description-box__text">
-            <Linkified text={video.description} />
+            <RichText text={video.description} videoId={video.videoId} />
           </div>
         )}
         <button
@@ -140,6 +133,8 @@ const VideoInfo = ({ video }) => {
           {expanded ? 'Show less' : '...more'}
         </button>
       </div>
+
+      {chapters.length > 0 && <ChapterList videoId={video.videoId} chapters={chapters} />}
 
       {toast && <div className="toast" role="status">{toast}</div>}
     </div>

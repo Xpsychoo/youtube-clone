@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { toUrl } from '../../Utils/AppConstants';
+import { toUrl } from '../../Utils/format';
 
 // Channel image with a coloured initial as fallback when there's no image or it fails to load.
 const Avatar = ({ src, name = '', size = 36, className = '' }) => {

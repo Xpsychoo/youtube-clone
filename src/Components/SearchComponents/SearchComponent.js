@@ -7,7 +7,7 @@ import Videocard from '../CommonComponents/Videocard'
 import { ChannelResult, PlaylistResult } from './SearchResults'
 import { VideoListSkeleton } from '../CommonComponents/Skeletons'
 import { EmptyState, ErrorState, LoadMore } from '../CommonComponents/StateViews'
-import { formatNumber } from '../../Utils/AppConstants'
+import { formatNumber } from '../../Utils/format'
 import { useDocumentTitle, usePaginatedApi } from '../../Utils/hooks'
 
 const renderResult = (item, ind) => {

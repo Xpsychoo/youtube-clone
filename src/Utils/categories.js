@@ -1,15 +1,15 @@
 import React from "react";
 
-import { AiFillHome, AiOutlineFlag } from "react-icons/ai";
+import { AiFillHome } from "react-icons/ai";
 import { MdLocalFireDepartment, MdLiveTv } from "react-icons/md";
 import { CgMusicNote } from "react-icons/cg";
 import { FiFilm } from "react-icons/fi";
 import { IoGameControllerSharp } from "react-icons/io5";
 import { ImNewspaper } from "react-icons/im";
 import { GiDiamondTrophy, GiEclipse } from "react-icons/gi";
-import { RiLightbulbLine, RiFeedbackLine } from "react-icons/ri";
-import { FiSettings, FiHelpCircle } from "react-icons/fi";
+import { RiLightbulbLine } from "react-icons/ri";
 
+// "New" is the home feed; the rest are shown as chips on the home page and in the sidebar.
 export const categories = [
     { name: "New", icon: <AiFillHome />, type: "home" },
     { name: "Trending", icon: <MdLocalFireDepartment />, type: "category" },
@@ -20,14 +20,5 @@ export const categories = [
     { name: "News", icon: <ImNewspaper />, type: "category" },
     { name: "Sports", icon: <GiDiamondTrophy />, type: "category" },
     { name: "Learning", icon: <RiLightbulbLine />, type: "category" },
-    {
-        name: "Fashion & beauty",
-        icon: <GiEclipse />,
-        type: "category",
-        divider: true,
-    },
-    { name: "Settings", icon: <FiSettings />, type: "menu" },
-    { name: "Report History", icon: <AiOutlineFlag />, type: "menu" },
-    { name: "Help", icon: <FiHelpCircle />, type: "menu" },
-    { name: "Send feedback", icon: <RiFeedbackLine />, type: "menu" },
+    { name: "Fashion & beauty", icon: <GiEclipse />, type: "category" },
 ];

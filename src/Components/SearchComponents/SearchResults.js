@@ -6,7 +6,7 @@ import { FaPlay } from 'react-icons/fa';
 import Avatar from '../CommonComponents/Avatar';
 import SubscribeButton from '../CommonComponents/SubscribeButton';
 import { ChannelName } from '../CommonComponents/Videocard';
-import { formatCount, formatDuration, isVerified, pickImage } from '../../Utils/AppConstants';
+import { formatCount, formatDuration, isVerified, pickImage } from '../../Utils/format';
 
 export const ChannelResult = ({ channel }) => {
   const href = `/channel/${channel.channelId}`;
@@ -28,7 +28,7 @@ export const ChannelResult = ({ channel }) => {
         {meta && <div className="channel-result__meta">{meta}</div>}
         {channel.descriptionSnippet && <p className="channel-result__desc">{channel.descriptionSnippet}</p>}
       </div>
-      <SubscribeButton channelId={channel.channelId} />
+      <SubscribeButton channel={channel} />
     </article>
   );
 };

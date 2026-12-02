@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import { MdVerified } from 'react-icons/md';
+import { FiX } from 'react-icons/fi';
 
 // Styles
 import './Videocard.scss';
 import Avatar from './Avatar';
-import { formatCount, formatDuration, isVerified, pickImage } from '../../Utils/AppConstants';
+import { formatCount, formatDuration, isVerified, pickImage } from '../../Utils/format';
+import { watchedFraction } from '../../store/librarySlice';
 
 export const ChannelName = ({ author, withAvatar = false }) => {
   if (!author?.title) return null;
@@ -34,10 +37,12 @@ const videoMeta = (video) => {
 };
 
 // variant: 'grid' (home, channel), 'list' (search results), 'compact' (related, playlist)
-const Videocard = ({ data, variant = 'grid', index }) => {
+// onRemove: shows a remove button (history, liked videos)
+const Videocard = ({ data, variant = 'grid', index, onRemove }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [thumbFailed, setThumbFailed] = useState(false);
   const [previewFailed, setPreviewFailed] = useState(false);
+  const watched = useSelector((state) => watchedFraction(state.library.history[data?.video?.videoId]));
 
   const video = data?.video;
   if (!video?.videoId) return null;
@@ -70,6 +75,11 @@ const Videocard = ({ data, variant = 'grid', index }) => {
         ) : (
           duration && <span className="badge">{duration}</span>
         )}
+        {watched > 0.02 && (
+          <span className="video-card__progress" aria-label={`${Math.round(watched * 100)}% watched`}>
+            <span style={{ width: `${watched * 100}%` }} />
+          </span>
+        )}
       </Link>
 
       <div className="video-card__body">
@@ -99,6 +109,12 @@ const Videocard = ({ data, variant = 'grid', index }) => {
           )}
         </div>
       </div>
+
+      {onRemove && (
+        <button className="icon-btn icon-btn--sm video-card__remove" onClick={onRemove} aria-label="Remove" title="Remove">
+          <FiX />
+        </button>
+      )}
     </article>
   );
 };

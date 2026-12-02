@@ -8,11 +8,11 @@ import { MdVerified } from 'react-icons/md';
 import Avatar from '../CommonComponents/Avatar';
 import { CommentSkeleton } from '../CommonComponents/Skeletons';
 import { ErrorState, LoadMore } from '../CommonComponents/StateViews';
-import { Linkified } from './VideoInfo';
-import { formatCount, formatNumber, isVerified, pickImage } from '../../Utils/AppConstants';
+import RichText from '../CommonComponents/RichText';
+import { formatCount, formatNumber, isVerified, pickImage } from '../../Utils/format';
 import { usePaginatedApi } from '../../Utils/hooks';
 
-const Comment = ({ comment }) => {
+const Comment = ({ comment, videoId }) => {
   const [expanded, setExpanded] = useState(false);
   const [liked, setLiked] = useState(false);
 
@@ -45,7 +45,7 @@ const Comment = ({ comment }) => {
         </div>
 
         <p className={`comment__text ${expanded ? '' : 'is-clamped'}`}>
-          <Linkified text={content} />
+          <RichText text={content} videoId={videoId} />
         </p>
         {isLong && (
           <button className="text-btn comment__more" onClick={() => setExpanded(!expanded)}>
@@ -94,7 +94,7 @@ const Comments = ({ videoId, total }) => {
       </h2>
 
       {items.map((comment, i) => (
-        <Comment key={comment.commentId || i} comment={comment} />
+        <Comment key={comment.commentId || i} comment={comment} videoId={videoId} />
       ))}
 
       {loading && <CommentSkeleton count={items.length ? 2 : 5} />}

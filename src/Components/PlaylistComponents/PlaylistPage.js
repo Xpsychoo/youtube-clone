@@ -6,7 +6,7 @@ import './PlaylistPage.scss';
 import Videocard, { ChannelName } from '../CommonComponents/Videocard';
 import { LinesSkeleton, VideoListSkeleton } from '../CommonComponents/Skeletons';
 import { EmptyState, ErrorState, LoadMore } from '../CommonComponents/StateViews';
-import { formatCount, pickImage } from '../../Utils/AppConstants';
+import { formatCount, pickImage } from '../../Utils/format';
 import { useApi, useDocumentTitle, usePaginatedApi } from '../../Utils/hooks';
 
 const PlaylistPage = () => {

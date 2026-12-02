@@ -9,8 +9,8 @@ import SubscribeButton from '../CommonComponents/SubscribeButton';
 import Videocard from '../CommonComponents/Videocard';
 import { LinesSkeleton, VideoListSkeleton } from '../CommonComponents/Skeletons';
 import { EmptyState, ErrorState, LoadMore } from '../CommonComponents/StateViews';
-import { Linkified } from '../VideoPlayer/VideoInfo';
-import { formatCount, formatDate, formatNumber, isVerified, pickImage } from '../../Utils/AppConstants';
+import RichText from '../CommonComponents/RichText';
+import { formatCount, formatDate, formatNumber, isVerified, pickImage } from '../../Utils/format';
 import { useApi, useDocumentTitle, usePaginatedApi } from '../../Utils/hooks';
 
 const ChannelAbout = ({ channel }) => {
@@ -23,7 +23,7 @@ const ChannelAbout = ({ channel }) => {
       {channel.description && (
         <section>
           <h3>Description</h3>
-          <p><Linkified text={channel.description} /></p>
+          <p><RichText text={channel.description} /></p>
         </section>
       )}
       {links.length > 0 && (
@@ -100,7 +100,7 @@ const ChannelPage = () => {
                 {channel.description}
               </button>
             )}
-            <SubscribeButton channelId={channel.channelId || id} />
+            <SubscribeButton channel={{ ...channel, channelId: channel.channelId || id }} />
           </div>
         </header>
       )}

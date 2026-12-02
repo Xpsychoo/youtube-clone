@@ -5,11 +5,12 @@ import './HomePage.scss'
 import Videocard from '../CommonComponents/Videocard'
 import { VideoListSkeleton } from '../CommonComponents/Skeletons'
 import { EmptyState, ErrorState, LoadMore } from '../CommonComponents/StateViews'
-import { categories } from '../../Utils/Constant'
-import { setSelectedCategory } from '../../store/Reducers/HomeFiles/HomeFilesAction'
+import { categories } from '../../Utils/categories'
+import ContinueWatching from '../LibraryComponents/ContinueWatching'
+import { setSelectedCategory } from '../../store/uiSlice'
 import { useDocumentTitle, usePaginatedApi } from '../../Utils/hooks'
 
-const chipCategories = categories.filter((item) => item.type !== 'menu');
+const chipCategories = categories;
 
 const CategoryChips = ({ selected }) => {
   const dispatch = useDispatch();
@@ -31,7 +32,7 @@ const CategoryChips = ({ selected }) => {
 };
 
 const HomePage = () => {
-  const selectedCategory = useSelector((state) => state.HomeFilesReducer.selectedCategory);
+  const selectedCategory = useSelector((state) => state.ui.selectedCategory);
   const { items, loading, error, hasMore, loadMore, retry } = usePaginatedApi(
     `search/?q=${encodeURIComponent(selectedCategory)}`
   );
@@ -42,6 +43,7 @@ const HomePage = () => {
   return (
     <div className="home-page">
       <CategoryChips selected={selectedCategory} />
+      {selectedCategory === 'New' && <ContinueWatching />}
 
       {error && !videos.length ? (
         <ErrorState error={error} onRetry={retry} />

@@ -13,7 +13,20 @@ const ALLOWED_PATHS = [
     'playlist/videos/',
 ];
 
+// Successful responses are cached by the hosting CDN (Vercel / Netlify) for a while, so popular
+// pages don't use up the RapidAPI quota. Comments change more often, so they expire sooner.
+const cacheHeaders = (path, status) => {
+    if (status !== 200) return { 'Cache-Control': 'no-store' };
+    const seconds = path === 'video/comments/' ? 120 : 600;
+    return { 'Cache-Control': `public, max-age=0, s-maxage=${seconds}, stale-while-revalidate=3600` };
+};
+
 const fetchFromYoutube = async (query = {}) => {
+    const result = await requestYoutube(query);
+    return { ...result, headers: cacheHeaders(query.path, result.status) };
+};
+
+const requestYoutube = async (query = {}) => {
     const { path, ...params } = query;
 
     if (!ALLOWED_PATHS.includes(path)) {

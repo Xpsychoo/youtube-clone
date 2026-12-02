@@ -1,0 +1,127 @@
+.global-player {
+    &__video {
+        position: relative;
+        overflow: hidden;
+        background: #000;
+    }
+
+    // Laid exactly over the watch page's placeholder; scrolls with the page, under the header.
+    &.is-docked {
+        position: absolute;
+        z-index: 50;
+
+        .global-player__video {
+            width: 100%;
+            height: 100%;
+            border-radius: var(--radius);
+
+            @media (max-width: 700px) {
+                border-radius: 0;
+            }
+        }
+    }
+
+    // Floating corner player while browsing other pages.
+    &.is-mini {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 250;
+        width: 400px;
+        max-width: calc(100vw - 32px);
+        overflow: hidden;
+        border-radius: var(--radius);
+        background: var(--bg-elevated);
+        box-shadow: var(--shadow-lg);
+        animation: mini-player-in 0.25s cubic-bezier(0.2, 0, 0, 1);
+
+        .global-player__video {
+            aspect-ratio: 16 / 9;
+        }
+
+        @media (max-width: 500px) {
+            right: 8px;
+            bottom: 8px;
+            max-width: calc(100vw - 16px);
+        }
+    }
+}
+
+@keyframes mini-player-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+    }
+}
+
+.mini-player {
+    &__bar {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 8px 8px 8px 12px;
+    }
+
+    &__text {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-width: 0;
+        margin-right: 4px;
+    }
+
+    &__title,
+    &__channel {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__title {
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    &__channel {
+        font-size: 12px;
+        color: var(--text-secondary);
+    }
+}
+
+// Brief indicator for keyboard actions ("+10s", "Muted", "1.5x"...).
+.player-osd {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: osd 0.9s ease forwards;
+
+    svg {
+        font-size: 20px;
+    }
+}
+
+@keyframes osd {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+    15%,
+    70% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+    }
+}

@@ -201,3 +201,43 @@
 a.channel-name:hover {
     color: var(--text);
 }
+
+// Red "watched" bar along the bottom of the thumbnail
+.video-card__progress {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.35);
+
+    span {
+        display: block;
+        height: 100%;
+        background: var(--accent);
+    }
+}
+
+.video-card__remove {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: var(--text-secondary);
+    opacity: 0;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.video-card:hover .video-card__remove,
+.video-card__remove:focus-visible {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .video-card__remove {
+        opacity: 1;
+    }
+}
+
+.video-card:has(.video-card__remove) .video-card__text {
+    padding-right: 36px;
+}
