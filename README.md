@@ -8,9 +8,10 @@ A YouTube-style video app built with React. Search and watch videos, browse chan
 - **Persistent mini player**: start a video, keep browsing, and it continues in a floating player (no reload when you go back)
 - **Watch history**: resume where you left off, red progress bars on thumbnails, a "Continue watching" row, and a searchable history page you can pause or clear
 - **Clickable timestamps and chapters**: `4:05` in descriptions and comments seeks the video. Description chapters get a segmented progress bar and chapter cards. YouTube links open inside the app.
-- **Keyboard shortcuts**: `K`/`Space`, `J`/`L`, arrow keys, `0`–`9`, `M`, `F`, `Shift+<`/`Shift+>` and `I` for the mini player. Press `?` to see them all.
+- **Keyboard shortcuts**: `K`/`Space`, `J`/`L`, arrow keys, `0`–`9`, `M`, `F`, `Shift+<`/`Shift+>`, `I` for the mini player and `A` for ambient mode. Press `?` to see them all.
 - **Command palette** (`Ctrl`/`⌘` + `K`): jump to pages, categories, recent videos, subscriptions or chapters, control playback, copy a link at the current time, switch theme
 - **Likes and subscriptions** saved in the browser, with a Liked videos page and subscriptions in the sidebar
+- **Ambient mode**: a soft glow in the video's colours behind the player. It crossfades between YouTube's still frames as the video plays; toggle it with `A` or from the palette.
 - Light and dark themes, responsive down to phone width
 
 ## Tech

@@ -1,4 +1,10 @@
 .watch-page {
+    // Let the ambient glow spill a little past the page edges without causing horizontal scroll.
+    overflow-x: clip;
+    overflow-clip-margin: 24px;
+    // Own stacking context, so the glow (z-index -1) paints under all page content
+    // but above the body background.
+    isolation: isolate;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 402px;
     // Related videos span both rows, so the 1fr row absorbs their height
@@ -48,6 +54,11 @@
     @media (max-width: 700px) {
         padding-top: 0;
     }
+}
+
+// Holds the player placeholder and the ambient glow that spills out around it.
+.watch-player-wrap {
+    position: relative;
 }
 
 .watch-player {
@@ -469,5 +480,35 @@
         overflow: hidden;
         font-size: 14px;
         line-height: 1.4;
+    }
+}
+
+// Ambient mode: blurred stills of the video behind the player (see AmbientGlow.js).
+.ambient-glow {
+    position: absolute;
+    inset: -8% -5%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--ambient-opacity);
+    filter: blur(64px) saturate(1.5);
+    transform: translateZ(0); // own compositing layer, so the blur isn't repainted on scroll
+
+    img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 2.5s ease;
+
+        &.is-active {
+            opacity: 1;
+        }
+    }
+
+    @media (max-width: 700px) {
+        inset: 0 0 -24% 0; // the player is full width on phones: glow below it only
+        filter: blur(40px) saturate(1.5);
     }
 }

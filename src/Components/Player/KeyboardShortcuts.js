@@ -5,6 +5,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { usePlayer } from './PlayerContext';
 import { setPlaying } from '../../store/playerSlice';
 import { closeOverlay, openOverlay } from '../../store/uiSlice';
+import { toggleAmbientMode } from '../../store/settingsSlice';
 
 // Shown in the "Keyboard shortcuts" dialog.
 export const SHORTCUT_GROUPS = [
@@ -27,6 +28,7 @@ export const SHORTCUT_GROUPS = [
       { keys: ['M'], label: 'Mute / unmute' },
       { keys: ['F'], label: 'Fullscreen' },
       { keys: ['I'], label: 'Mini player / back to the video' },
+      { keys: ['A'], label: 'Ambient mode on / off' },
     ],
   },
 ];
@@ -41,6 +43,7 @@ const KeyboardShortcuts = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const overlay = useSelector((state) => state.ui.overlay);
+  const ambientMode = useSelector((state) => state.settings.ambientMode);
   const { videoId, isPlaying } = useSelector((state) => state.player);
   const { videoBoxRef, flash, getTime, getDuration, getYoutube, seekTo } = usePlayer();
 
@@ -138,6 +141,10 @@ const KeyboardShortcuts = () => {
         case 'f':
           toggleFullscreen();
           break;
+        case 'a':
+          dispatch(toggleAmbientMode());
+          flash(ambientMode ? 'Ambient mode off' : 'Ambient mode on');
+          break;
         case 'i':
           // Back to where you came from (or home, if the video was opened directly).
           if (pathname === watchHref) navigate(window.history.state?.idx > 0 ? -1 : '/');
@@ -153,7 +160,7 @@ const KeyboardShortcuts = () => {
 
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [dispatch, navigate, pathname, overlay, videoId, isPlaying, videoBoxRef, flash, getTime, getDuration, getYoutube, seekTo]);
+  }, [dispatch, navigate, pathname, overlay, ambientMode, videoId, isPlaying, videoBoxRef, flash, getTime, getDuration, getYoutube, seekTo]);
 
   return null;
 };

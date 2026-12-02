@@ -2,13 +2,14 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { FiCommand, FiCopy, FiHome, FiMoon, FiPause, FiPlay, FiRotateCcw, FiSearch, FiSidebar, FiSun, FiX } from 'react-icons/fi';
-import { MdHistory, MdKeyboard, MdOutlineBookmarks, MdOutlineThumbUp, MdPictureInPictureAlt } from 'react-icons/md';
+import { MdBlurOn, MdHistory, MdKeyboard, MdOutlineBookmarks, MdOutlineThumbUp, MdPictureInPictureAlt } from 'react-icons/md';
 
 import './CommandPalette.scss';
 import Avatar from '../CommonComponents/Avatar';
 import { usePlayer } from '../Player/PlayerContext';
 import { closePlayer, setPlaying } from '../../store/playerSlice';
 import { closeOverlay, openOverlay, setDrawer, setSelectedCategory, toggleSidebar } from '../../store/uiSlice';
+import { toggleAmbientMode } from '../../store/settingsSlice';
 import { categories } from '../../Utils/categories';
 import { formatDuration, pickImage } from '../../Utils/format';
 import { parseChapters } from '../../Utils/time';
@@ -35,6 +36,7 @@ const CommandPalette = () => {
   const { videoId, isPlaying } = useSelector((state) => state.player);
   const history = useSelector((state) => state.library.history);
   const subscriptions = useSelector((state) => state.library.subscriptions);
+  const ambientMode = useSelector((state) => state.settings.ambientMode);
   const { getTime, playAt } = usePlayer();
 
   const [query, setQuery] = useState('');
@@ -107,6 +109,7 @@ const CommandPalette = () => {
         title: 'Actions',
         items: [
           { id: 'theme', label: theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme', keywords: 'theme dark light mode', icon: theme === 'dark' ? <FiSun /> : <FiMoon />, run: toggleTheme },
+          { id: 'ambient', label: ambientMode ? 'Turn off ambient mode' : 'Turn on ambient mode', keywords: 'ambient glow lighting', icon: <MdBlurOn />, keys: ['A'], run: () => dispatch(toggleAmbientMode()) },
           { id: 'sidebar', label: 'Toggle sidebar', keywords: 'menu', icon: <FiSidebar />, run: () => dispatch(sidebarMode === 'overlay' ? setDrawer(true) : toggleSidebar()) },
           { id: 'shortcuts', label: 'Keyboard shortcuts', keywords: 'keys help', icon: <MdKeyboard />, keys: ['?'], run: () => dispatch(openOverlay('shortcuts')), keepOpen: true },
         ],
@@ -156,7 +159,7 @@ const CommandPalette = () => {
       });
     }
     return filtered;
-  }, [query, videoId, isPlaying, history, subscriptions, chapters, theme, sidebarMode, dispatch, navigate, toggleTheme, getTime, playAt]);
+  }, [query, videoId, isPlaying, history, subscriptions, ambientMode, chapters, theme, sidebarMode, dispatch, navigate, toggleTheme, getTime, playAt]);
 
   const flat = groups.flatMap((group) => group.items);
 

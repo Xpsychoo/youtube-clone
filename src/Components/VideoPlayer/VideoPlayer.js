@@ -7,6 +7,7 @@ import './VideoPlayer.scss';
 import VideoInfo from './VideoInfo';
 import Comments from './Comments';
 import { ChapterBar } from './Chapters';
+import AmbientGlow from './AmbientGlow';
 import Videocard from '../CommonComponents/Videocard';
 import { usePlayer } from '../Player/PlayerContext';
 import { LinesSkeleton, VideoListSkeleton } from '../CommonComponents/Skeletons';
@@ -64,8 +65,11 @@ const VideoPlayer = () => {
   return (
     <div className="watch-page">
       <div className="watch-page__primary">
-        {/* The global player is laid over this placeholder (see GlobalPlayer). */}
-        <div className="watch-player" ref={setSlot} />
+        <div className="watch-player-wrap">
+          <AmbientGlow videoId={id} duration={Number(video?.lengthSeconds) || 0} />
+          {/* The global player is laid over this placeholder (see GlobalPlayer). */}
+          <div className="watch-player" ref={setSlot} />
+        </div>
         {chapters.length > 0 && <ChapterBar videoId={id} chapters={chapters} />}
         {loading && <LinesSkeleton widths={['80%', '35%', '100%']} />}
         {error && <ErrorState error={error} onRetry={retry} compact />}
