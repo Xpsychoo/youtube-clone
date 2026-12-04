@@ -119,7 +119,17 @@ const Sidebar = () => {
       <div className="sidebar__divider" />
       <h4 className="sidebar__heading">Explore</h4>
       <ul>{exploreItems.map(renderItem)}</ul>
-      <p className="sidebar__footer">YouTube Clone · Built with React</p>
+      <div className="sidebar__footer">
+        <p>
+          YouTube Clone · Built with React by{' '}
+          <a href="https://ajaychoudhary.netlify.app/" target="_blank" rel="noopener noreferrer">
+            Ajay Choudhary
+          </a>
+        </p>
+        <a className="sidebar__chai" href="https://buymeachai.in/kumarajay27" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">☕</span> Buy me a chai
+        </a>
+      </div>
     </nav>
   );
 
